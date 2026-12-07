@@ -1,0 +1,18 @@
+USE sakila ;
+SHOW TABLES;
+DESCRIBE actor;
+DESCRIBE film ;
+DESCRIBE customer;
+SELECT title from film;
+SELECT name AS language from language ;
+SELECT first_name from staff;
+ SELECT DISTINCT release_year FROM film;
+ SELECT COUNT(*) from store;
+SELECT COUNT(*) from staff;
+SELECT COUNT(*) AS avilable_film from inventory;
+SELECT COUNT(*) AS rented_film from rental;
+SELECT COUNT(DISTINCT last_name)  from actor;
+SELECT title from film ORDER BY length DESC LIMIT 10;
+SELECT * from actor where first_name = 'SCARLETT';
+SELECT * FROM film where title like '%ARMAGEDDON%'  and  length > 100 ;
+SELECT COUNT(*) AS Behind_the_Scenes_film from film  where special_features LIKE '%Behind the Scenes%';
