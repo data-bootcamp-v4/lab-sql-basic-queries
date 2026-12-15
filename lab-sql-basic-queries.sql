@@ -16,7 +16,7 @@ SELECT first_name from staff;
 
 SELECT DISTINCT release_year from film;
 
-SELECT COUNT(store_id) from store;
+SELECT COUNT(DISTINCT store_id) from store;
 
 SELECT COUNT(staff_id) from staff;
 
