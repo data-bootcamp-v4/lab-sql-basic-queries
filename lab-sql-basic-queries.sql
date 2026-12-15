@@ -8,7 +8,7 @@ SELECT * FROM film;
 
 SELECT * FROM customer;
 
-SELECT title type from film;
+SELECT title from film;
 
 SELECT name AS language from language;
 
