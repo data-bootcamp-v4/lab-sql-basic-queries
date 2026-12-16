@@ -38,10 +38,44 @@ SELECT COUNT(DISTINCT staff_id) FROM staff;
 #how many films are available for rent and how many have been rented
 SELECT * FROM film;
 
-SELECT COUNT(DISTINCT film_id) FROM film;
+DESCRIBE rental;
+SELECT * FROM rental;
+DESCRIBE inventory;
+SELECT * FROM inventory;
 
+#Films in the catalogue
+SELECT COUNT(*) AS films_in_catalogue FROM film;
+
+#Films with at least one copy
+SELECT COUNT(DISTINCT film_id) AS films_with_copies FROM inventory;
+-- as "presently" rented films
+
+
+-- films available for rent
+SELECT COUNT(DISTINCT film_id) AS films_available FROM inventory;
+
+-- films available for rent, out in rent
+SELECT COUNT(DISTINCT film_id) AS films_out_in_rent FROM inventory
+WHERE inventory_id IN (SELECT inventory_id FROM rental WHERE return_date IS NULL);
+
+-- in store, available for rent films
+#SELECT COUNT(DISTINCT film_id) AS films_available_for_rent FROM inventory
+#WHERE inventory_id NOT IN (SELECT inventory_id FROM rental WHERE return_date IS NULL);
+
+SELECT COUNT(DISTINCT film_id) AS films_available_for_rent FROM inventory
+WHERE film_id NOT IN (SELECT film_id FROM inventory
+    WHERE inventory_id IN (SELECT inventory_id FROM rental WHERE return_date IS NULL));
+
+-- films already rented sometime
+SELECT COUNT(DISTINCT film_id) AS films_already_rented_once FROM inventory
+WHERE inventory_id IN (SELECT inventory_id FROM rental);
+
+#SELECT COUNT(DISTINCT film_id) FROM film;
 SELECT COUNT(DISTINCT film_id) FROM film
-	WHERE rental_rate > 0 ;
+	WHERE rental_rate > 0 ; -- isto apenas dá o preço de aluguer para cada filme do catálogo
+
+#SELECT * FROM rental;
+
 
 #number of distinct last names of the actors in the database
 SELECT COUNT(DISTINCT last_name) FROM actor;
