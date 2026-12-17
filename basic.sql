@@ -18,9 +18,9 @@ select count(staff_id) from staff;
 
 
 -- available for rent
-select count(*) from inventory;
+select count(*) from film;
 -- currently rented
-select count(rental_id) from rental
+select count(*) from rental
 where return_date is null;
 -- actor names
 select count(DISTINCT last_name) from actor;
@@ -30,7 +30,7 @@ order by length desc
 limit 10;
 
 -- scarlett 
-select first_name from actor
-where first_name = "scarlett"
+select * from actor
+where first_name = "SCARLETT"
 
 
